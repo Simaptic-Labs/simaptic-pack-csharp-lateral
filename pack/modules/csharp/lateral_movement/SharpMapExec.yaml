@@ -30,7 +30,7 @@ options:
       - 'domain -d domain.local -u user -p pass --spray'
       - 'ldap -t 192.168.1.1 -u admin -p Password123'
 csharp:
-  UnsafeCompile: false
+  UnsafeCompile: true
   MergeReferences: true
   CompatibleDotNetVersions:
     - Net45

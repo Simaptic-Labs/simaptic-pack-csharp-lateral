@@ -12,6 +12,11 @@ namespace Whisker
 {
     public class Program
     {
+        private static readonly Type[] _extAnchors = {
+            typeof(DSInternals.Common.Extensions.ByteArrayExtensions),
+            typeof(DSInternals.Common.Extensions.RSAExtensions),
+        };
+
         //Code taken from Rubeus
         private static DirectoryEntry GetLdapSearchRoot(string OUName, string domainController, string domain)
         {

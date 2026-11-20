@@ -32,7 +32,7 @@ options:
 csharp:
   UnsafeCompile: true
   CompatibleDotNetVersions:
-    - Net47
+    - Net48
   Code: |
     using System;
     using System.IO;
@@ -112,7 +112,7 @@ csharp:
       Location: Whisker\
       Language: CSharp
       CompatibleDotNetVersions:
-        - Net47
+        - Net48
       ReferenceAssemblies: []
       EmbeddedResources: []
   ReferenceAssemblies: []

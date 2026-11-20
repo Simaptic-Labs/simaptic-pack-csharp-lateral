@@ -6,11 +6,11 @@ namespace SharpMapExec
 {
     internal class Program
     {
-        // TOOD:
-        //  computer list
-        //  more ldap data
-        //  smb null scan 
-        //  smb file scan
+        private static readonly Type[] _extAnchors = {
+            typeof(Rubeus.Asn1.Asn1Extensions),
+            typeof(SafeNativeMethods),
+            typeof(System.Security.Cryptography.Ext),
+        };
 
         private static void Main(string[] args)
         {
