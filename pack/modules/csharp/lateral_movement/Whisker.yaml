@@ -30,9 +30,9 @@ options:
       - 'remove /target:DC01$ /deviceID:00000000-0000-0000-0000-000000000000'
       - 'clear /target:DC01$'
 csharp:
-  UnsafeCompile: false
+  UnsafeCompile: true
   CompatibleDotNetVersions:
-    - Net40
+    - Net47
   Code: |
     using System;
     using System.IO;
@@ -112,7 +112,7 @@ csharp:
       Location: Whisker\
       Language: CSharp
       CompatibleDotNetVersions:
-        - Net40
+        - Net47
       ReferenceAssemblies: []
       EmbeddedResources: []
   ReferenceAssemblies: []

@@ -127,7 +127,7 @@ namespace SQLRecon.Utilities
 
         internal static string LinkedChainQuery(string[] linkedSqlServerChain, string query, int ticks = 0)
         {
-            string[] formattedLinkedSqlServerChain = linkedSqlServerChain.Prepend("0").ToArray();
+            string[] formattedLinkedSqlServerChain = new[] { "0" }.Concat(linkedSqlServerChain).ToArray();
             return LinkedChainQueryRecurse(formattedLinkedSqlServerChain, query, ticks);
 
         }

@@ -33,7 +33,8 @@ sources:
   SQLRecon:
     author: Sanjiv Kawa (skahwah)
     commit: 1a2df6caa9ffe204d06ef9bb8f7f51e25c3a56e1
-    differs: []
+    differs:
+      - SQLRecon/SQLRecon/utilities/FormatQuery.cs
     excluded:
       - images/
     license: BSD-3-Clause
