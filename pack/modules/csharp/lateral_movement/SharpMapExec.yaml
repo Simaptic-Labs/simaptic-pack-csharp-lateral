@@ -64,7 +64,9 @@ csharp:
                     Console.SetError(multiWriter);
 
                     string allArgs = string.Join(" ", args);
-                    string[] splitArgs = allArgs.Split(' ');
+                    string[] splitArgs = string.IsNullOrEmpty(allArgs.Trim())
+                        ? new string[0]
+                        : allArgs.Split(' ');
 
                     MethodInfo mainMethod = typeof(SharpMapExec.Program).GetMethod(
                         "Main",

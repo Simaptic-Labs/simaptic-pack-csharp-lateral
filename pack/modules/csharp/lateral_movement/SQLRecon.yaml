@@ -35,7 +35,7 @@ options:
 csharp:
   UnsafeCompile: false
   CompatibleDotNetVersions:
-    - Net40
+    - Net47
   Code: |
     using System;
     using System.IO;
@@ -67,7 +67,9 @@ csharp:
                     Console.SetError(multiWriter);
 
                     string allArgs = string.Join(" ", args);
-                    string[] splitArgs = allArgs.Split(' ');
+                    string[] splitArgs = string.IsNullOrEmpty(allArgs.Trim())
+                        ? new string[0]
+                        : allArgs.Split(' ');
 
                     MethodInfo mainMethod = typeof(SQLRecon.Program).GetMethod(
                         "Main",
@@ -113,7 +115,7 @@ csharp:
       Location: SQLRecon\
       Language: CSharp
       CompatibleDotNetVersions:
-        - Net40
+        - Net47
       ReferenceAssemblies: []
       EmbeddedResources: []
   ReferenceAssemblies: []

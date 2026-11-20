@@ -64,9 +64,16 @@ csharp:
                     Console.SetError(multiWriter);
 
                     string allArgs = string.Join(" ", args);
-                    string[] splitArgs = allArgs.Split(' ');
+                    string[] splitArgs = string.IsNullOrEmpty(allArgs.Trim())
+                        ? new string[0]
+                        : allArgs.Split(' ');
 
-                    Whisker.Program.Main(splitArgs);
+                    MethodInfo mainMethod = typeof(Whisker.Program).GetMethod(
+                        "Main",
+                        BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                    if (mainMethod == null)
+                        throw new MissingMethodException("Whisker.Program", "Main(string[])");
+                    mainMethod.Invoke(null, new object[] { splitArgs });
                 }
                 catch (Exception ex)
                 {
