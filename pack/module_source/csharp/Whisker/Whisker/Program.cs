@@ -13,8 +13,8 @@ namespace Whisker
     public class Program
     {
         private static readonly Type[] _extAnchors = {
-            typeof(DSInternals.Common.Extensions.ByteArrayExtensions),
-            typeof(DSInternals.Common.Extensions.RSAExtensions),
+            typeof(DSInternals.Common.ByteArrayExtensions),
+            typeof(DSInternals.Common.RSAExtensions),
         };
 
         //Code taken from Rubeus
