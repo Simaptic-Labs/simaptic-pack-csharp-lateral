@@ -1,0 +1,120 @@
+name: SQLRecon
+authors:
+  - name: Anthony Rose
+    handle: Cx01N
+    link: https://twitter.com/Cx01N_
+description: |
+  C# module that uses SQLRecon for modern MSSQL toolkit operations. Covers
+  server discovery, Windows and SQL authentication, enumeration, linked-server
+  abuse (cross-database pivot), impersonation, xp_cmdshell execution, and CLR
+  assembly loading. Replaces and extends Empire's existing PowerUpSQL-based
+  recon modules.
+software: ''
+tactics: [TA0007, TA0008, TA0002]
+techniques: [T1046, T1210, T1059]
+background: true
+output_extension: ''
+needs_admin: false
+opsec_safe: false
+language: csharp
+min_language_version: ''
+options:
+  - name: Command
+    description: SQLRecon command-line arguments.
+    required: true
+    value: '--help'
+    strict: false
+    suggested_values:
+      - '--help'
+      - '--auth Windows --host sqlserver01 --module info'
+      - '--auth Windows --host sqlserver01 --module databases'
+      - '--auth Windows --host sqlserver01 --module tables --db master'
+      - '--auth Windows --host sqlserver01 --module xp_cmdshell --command whoami'
+      - '--auth Windows --host sqlserver01 --module links'
+      - '--auth Local --host sqlserver01 --username sa --password Password123 --module info'
+csharp:
+  UnsafeCompile: false
+  CompatibleDotNetVersions:
+    - Net40
+  Code: |
+    using System;
+    using System.IO;
+    using System.Reflection;
+    using System.Text;
+
+    public static class Program
+    {
+        public static Stream OutputStream { get; set; }
+
+        public static void Main(string[] args)
+        {
+            using (StringWriter stringWriter = new StringWriter())
+            {
+                TextWriter originalOutput = Console.Out;
+                TextWriter originalError = Console.Error;
+
+                StreamWriter outputStreamWriter = null;
+                if (OutputStream != null)
+                {
+                    outputStreamWriter = new StreamWriter(OutputStream);
+                    outputStreamWriter.AutoFlush = true;
+                }
+
+                try
+                {
+                    MultiTextWriter multiWriter = new MultiTextWriter(stringWriter, outputStreamWriter);
+                    Console.SetOut(multiWriter);
+                    Console.SetError(multiWriter);
+
+                    string allArgs = string.Join(" ", args);
+                    string[] splitArgs = allArgs.Split(' ');
+
+                    MethodInfo mainMethod = typeof(SQLRecon.Program).GetMethod(
+                        "Main",
+                        BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+                    if (mainMethod == null)
+                        throw new MissingMethodException("SQLRecon.Program", "Main(string[])");
+                    mainMethod.Invoke(null, new object[] { splitArgs });
+                }
+                catch (Exception ex)
+                {
+                    Exception actual = (ex is TargetInvocationException && ex.InnerException != null) ? ex.InnerException : ex;
+                    Console.Error.WriteLine($"Error: {actual.GetType().FullName}: {actual.Message}");
+                }
+                finally
+                {
+                    Console.SetOut(originalOutput);
+                    Console.SetError(originalError);
+                    Console.WriteLine(stringWriter.ToString());
+                    if (outputStreamWriter != null)
+                    {
+                        try { outputStreamWriter.Close(); } catch (IOException) { } catch (ObjectDisposedException) { }
+                    }
+                }
+            }
+        }
+
+        private class MultiTextWriter : TextWriter
+        {
+            private readonly TextWriter _writer1;
+            private readonly TextWriter _writer2;
+            public MultiTextWriter(TextWriter writer1, TextWriter writer2) { _writer1 = writer1; _writer2 = writer2; }
+            public override Encoding Encoding => _writer1?.Encoding ?? Encoding.UTF8;
+            public override void Write(char value) { _writer1?.Write(value); _writer2?.Write(value); }
+            public override void Write(string value) { _writer1?.Write(value); _writer2?.Write(value); }
+            public override void Flush() { _writer1?.Flush(); _writer2?.Flush(); }
+        }
+    }
+  ReferenceSourceLibraries:
+    - Name: SQLRecon
+      Description: >-
+        SQLRecon is a modern MSSQL toolkit for discovery, authentication,
+        enumeration, linked-server abuse, impersonation, and execution.
+      Location: SQLRecon\
+      Language: CSharp
+      CompatibleDotNetVersions:
+        - Net40
+      ReferenceAssemblies: []
+      EmbeddedResources: []
+  ReferenceAssemblies: []
+  EmbeddedResources: []

@@ -1,0 +1,8 @@
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\bin\Release\SharpSQLPwn.exe.config
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\bin\Release\SharpSQLPwn.exe
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\bin\Release\SharpSQLPwn.pdb
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\obj\Release\SharpSQLPwn.csproj.SuggestedBindingRedirects.cache
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\obj\Release\SharpSQLPwn.csproj.CoreCompileInputs.cache
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\obj\Release\SharpSQLPwn.exe
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\obj\Release\SharpSQLPwn.pdb
+C:\Cybersecurity\SharpSQLPwn\SharpSQLPwn\obj\Release\SharpSQLPwn.csproj.AssemblyReference.cache
