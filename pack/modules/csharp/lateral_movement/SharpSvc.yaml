@@ -33,7 +33,7 @@ options:
 csharp:
   UnsafeCompile: false
   CompatibleDotNetVersions:
-    - Net40
+    - Net47
   Code: |
     using System;
     using System.IO;
@@ -113,7 +113,7 @@ csharp:
       Location: SharpSvc\
       Language: CSharp
       CompatibleDotNetVersions:
-        - Net40
+        - Net47
       ReferenceAssemblies: []
       EmbeddedResources: []
   ReferenceAssemblies: []
