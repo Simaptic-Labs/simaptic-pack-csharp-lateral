@@ -3,6 +3,33 @@
 # the subdirectory in upstream, the license, and files that differ (empty = exact match).
 
 sources:
+  Whisker:
+    author: Elad Shamir
+    commit: 9a236c063e37f2d59c1637bdefcae6b4371bf466
+    differs: []
+    excluded: []
+    license: MIT
+    path: ''
+    repo: https://github.com/eladshamir/Whisker
+  SharpMapExec:
+    author: cube0x0
+    commit: 465a8eedd4e94455b21c76d3d904a6090dcd48fd
+    differs: []
+    excluded:
+      - packages/
+      - images/
+    license: BSD-3-Clause
+    path: ''
+    repo: https://github.com/cube0x0/SharpMapExec
+  SharpSvc:
+    author: jnqpblc
+    commit: 947f2ba5dd1497ed0eb92f4f09d788bc14b2b7e6
+    differs: []
+    excluded:
+      - packages/
+    license: none
+    path: ''
+    repo: https://github.com/jnqpblc/SharpSvc
   SQLRecon:
     author: Sanjiv Kawa (skahwah)
     commit: 1a2df6caa9ffe204d06ef9bb8f7f51e25c3a56e1
@@ -20,11 +47,3 @@ sources:
     license: MIT
     path: ''
     repo: https://github.com/lefayjey/SharpSQLPwn
-  Whisker:
-    author: Elad Shamir
-    commit: 9a236c063e37f2d59c1637bdefcae6b4371bf466
-    differs: []
-    excluded: []
-    license: MIT
-    path: ''
-    repo: https://github.com/eladshamir/Whisker
