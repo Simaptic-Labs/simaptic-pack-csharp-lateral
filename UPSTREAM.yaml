@@ -48,6 +48,14 @@ sources:
     license: MIT
     path: ''
     repo: https://github.com/lefayjey/SharpSQLPwn
+  Rubeus:
+    author: Will Schroeder (GhostPack)
+    commit: 6ce95440c7ff8c6a458d6999d197cab58c66dac7
+    differs: []
+    excluded: []
+    license: BSD-3-Clause
+    path: ''
+    repo: https://github.com/GhostPack/Rubeus
 
 references:
   - location: nuget/Microsoft.Management.Infrastructure/4.0.0/Microsoft.Management.Infrastructure.dll
