@@ -7,6 +7,15 @@ option, major for a removed or renamed module or a removed option.
 
 ## [Unreleased]
 
+### Added
+
+- `csharp_lateral_movement_kerberossmbexec`: KerberosSMBExec — Kerberos-authenticated
+  lateral movement. Injects a service ticket (.kirbi) via a sacrificial logon session
+  (Rubeus `ptt`) and executes a command on a remote host via SCM service creation
+  (psexec), SCShell service-config hijack, or WMI (`Win32_Process.Create`). Tickets
+  come from the credential store (`krb_ticket`) or raw input. Bundles Rubeus
+  (GhostPack, BSD-3).
+
 ## [1.0.0]
 
 ### Added
