@@ -151,6 +151,13 @@ csharp:
             Path: lib/net4/System.Management.Automation.dll
           Sha256: c3a5868584a777422cebcf31d6718fd2b26d5e2314d3b5ba6d8e47aa40faba0c
           Deploy: OsProvided
+        - Name: System.ValueTuple
+          Location: nuget/System.ValueTuple/4.5.0/System.ValueTuple.dll
+          Source:
+            NuGet: System.ValueTuple@4.5.0
+            Path: lib/net461/System.ValueTuple.dll
+          Sha256: e4774aead2793f440e0ced6c097048423d118e0b6ed238c6fe5b456acb07817f
+          Deploy: Merge
 
       EmbeddedResources: []
   ReferenceAssemblies: []

@@ -7,6 +7,13 @@ option, major for a removed or renamed module or a removed option.
 
 ## [Unreleased]
 
+### Changed
+
+- `csharp_lateral_movement_sharpmapexec`: pin `System.ValueTuple` (4.5.0) as a
+  packaged reference assembly so SharpMapExec keeps compiling now that the
+  compiler engine no longer bundles it. Uses the `lib/net461` build (references
+  `mscorlib` directly), merged into the self-contained module.
+
 ## [1.0.0]
 
 ### Added
