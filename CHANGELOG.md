@@ -14,6 +14,10 @@ option, major for a removed or renamed module or a removed option.
   compiler engine no longer bundles it. Uses the `lib/net461` build (references
   `mscorlib` directly), merged into the self-contained module.
 
+- `csharp_lateral_movement_sharpmapexec`: drop `Sha256` from the module's
+  reference-assembly pins — the compiler no longer requires or verifies it
+  (references are pinned by NuGet version and git).
+
 ## [1.0.0]
 
 ### Added
