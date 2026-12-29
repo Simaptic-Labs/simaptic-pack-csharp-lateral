@@ -7,6 +7,8 @@ option, major for a removed or renamed module or a removed option.
 
 ## [Unreleased]
 
+## [1.0.1]
+
 ### Changed
 
 - `csharp_lateral_movement_sharpmapexec`: pin `System.ValueTuple` (4.5.0) as a
