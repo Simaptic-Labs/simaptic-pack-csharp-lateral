@@ -30,4 +30,5 @@ C# lateral movement modules
 | `nuget/DynamicLanguageRuntime/1.3.0/Microsoft.Scripting.dll` | NuGet `DynamicLanguageRuntime@1.3.0` | Apache-2.0 | Microsoft |
 | `nuget/Microsoft.Management.Infrastructure/4.0.0/Microsoft.Management.Infrastructure.dll` | NuGet `Microsoft.Management.Infrastructure@4.0.0` | MIT | Microsoft |
 | `nuget/Microsoft.PowerShell.5.ReferenceAssemblies/1.1.0/System.Management.Automation.dll` | NuGet `Microsoft.PowerShell.5.ReferenceAssemblies@1.1.0` | MIT | Microsoft |
+| `nuget/System.ValueTuple/4.5.0/System.ValueTuple.dll` | NuGet `System.ValueTuple@4.5.0` | MIT | Microsoft |
 <!-- sources:end -->
